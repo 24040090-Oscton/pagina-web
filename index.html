@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre mí - Oscar Antonio Huerta Hernandez</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+    <!-- Página principal -->
+    <div id="main-page">
+        <header>
+            <h1>Oscar Antonio Huerta Hernandez</h1>
+            <p><i>"Conocer a los demás es inteligencia; conocerse a sí mismo es la verdadera sabiduría".</i></p>
+        </header>
+
+        <section>
+            <h2>Sobre mí</h2>
+            <p>Me gustan los videojuegos, me gusta viajar y ver películas y series.</p>
+        </section>
+
+        <section>
+            <h2>Lo que Amo hacer</h2>
+            <div class="icon-buttons">
+                <a href="#" class="icon-btn" onclick="showContent('viajes')" title="Viajar">
+                    <img src="image/viajes.jpg" alt="Viajes" style="width: 100%; height: 100%; object-fit: cover; border-radius: 17px;">
+                </a>
+                <a href="#" class="icon-btn" onclick="showContent('videojuegos')" title="Xbox Gaming">
+                    <img src="image/xbox-play.jpeg" alt="Xbox Gaming" style="width: 100%; height: 100%; object-fit: cover; border-radius: 17px;">
+                </a>
+                <a href="#" class="icon-btn" onclick="showContent('series')" title="Series y Películas">
+                    <img src="image/series.jpg" alt="Series y Películas" style="width: 100%; height: 100%; object-fit: cover; border-radius: 17px;">
+                </a>
+            </div>
+
+            <!-- Botón para ir al formulario -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="form-submit" onclick="showContent('formulario')">💭 Dejar un comentario</button>
+            </div>
+        </section>
+
+        <footer>
+            <h3>Redes Sociales</h3>
+            <div class="social-links">
+                <a href="https://www.instagram.com/tony_huerta045/" target="_blank" title="Instagram @tony_huerta045">
+                    <img src="image/insta.svg" alt="Instagram" style="width: 24px; height: 24px;">
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=TonyHuerta" target="_blank" title="Facebook Tony Huerta">
+                    <img src="image/face.png" alt="Facebook" style="width: 24px; height: 24px;">
+                </a>
+                <a href="https://www.tiktok.com/@tony_huerta" target="_blank" title="TikTok @tony_huerta">
+                    <img src="image/tik.png" alt="TikTok" style="width: 24px; height: 24px;">
+                </a>
+            </div>
+            <p>
+                <img src="image/gmail.webp" alt="Gmail" style="width: 24px; height: 24px; vertical-align: middle;">
+                tonyhuerta170207@gmail.com
+            </p>
+            <p>© 2024 Oscar Antonio Huerta Hernandez</p>
+        </footer>
+    </div>
+
+    <!-- Sección de Videojuegos -->
+    <div id="videojuegos" class="content-section">
+        <h1>🎮 Videojuegos que me gustan</h1>
+        <ul>
+            <li>Call of Duty</li>
+            <li>The Last of Us</li>
+            <li>Minecraft</li>
+            <li>FIFA</li>
+            <li>Grand Theft Auto</li>
+        </ul>
+        <button class="back-button" onclick="showHome()">⬅ Volver a Inicio</button>
+    </div>
+
+    <!-- Sección de Viajes -->
+    <div id="viajes" class="content-section">
+        <h1>🌍 Lugares que he visitado</h1>
+        <ul>
+            <li>Cancún</li>
+            <li>Ciudad de México</li>
+            <li>Guadalajara</li>
+            <li>Guayabitos</li>
+            <li>Durango</li>
+            <li>Mazatlán</li>
+            <li>Tequila</li>
+            <li>San Juan de los Lagos</li>
+            <li>San Luis Potosí</li>
+        </ul>
+        <button class="back-button" onclick="showHome()">⬅ Volver a Inicio</button>
+    </div>
+
+    <!-- Sección de Series y Películas -->
+    <div id="series" class="content-section">
+        <h1>🎬 Películas y series que me gustan</h1>
+        <ul>
+            <li>Stranger Things</li>
+            <li>The Umbrella Academy</li>
+            <li>La Casa de Papel</li>
+            <li>V de Venganza</li>
+            <li>Fallout</li>
+            <li>The Walking Dead</li>
+            <li>Breaking Bad</li>
+        </ul>
+        <button class="back-button" onclick="showHome()">⬅ Volver a Inicio</button>
+    </div>
+
+    <!-- Sección de Formulario -->
+    <div id="formulario" class="content-section">
+        <h1>💭 ¿Qué estás pensando?</h1>
+        <p style="text-align: center; margin-bottom: 30px;">Deja algún comentario sobre mi blog.</p>
+        
+        <div class="form-container">
+            <form onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correo">Correo</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="comentario">Comentario</label>
+                    <textarea id="comentario" name="comentario" placeholder="Escribe tu comentario aquí..." required></textarea>
+                </div>
+                
+                <button type="submit" class="form-submit">Enviar Comentario</button>
+            </form>
+        </div>
+        
+        <button class="back-button" onclick="showHome()">⬅ Volver a Inicio</button>
+    </div>
+
+    <script>
+        function showContent(section) {
+            // Ocultar página principal
+            document.getElementById('main-page').classList.add('hidden');
+            
+            // Ocultar todas las secciones de contenido
+            const contentSections = document.querySelectorAll('.content-section');
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(section).classList.add('active');
+        }
+
+        function showHome() {
+            // Mostrar página principal
+            document.getElementById('main-page').classList.remove('hidden');
+            
+            // Ocultar todas las secciones de contenido
+            const contentSections = document.querySelectorAll('.content-section');
+            contentSections.forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value;
+            const correo = document.getElementById('correo').value;
+            const comentario = document.getElementById('comentario').value;
+            
+            // Aquí podrías enviar los datos a un servidor
+            alert(`¡Gracias ${nombre}! Tu comentario ha sido enviado:\n\n"${comentario}"`);
+            
+            // Limpiar formulario
+            document.getElementById('nombre').value = '';
+            document.getElementById('correo').value = '';
+            document.getElementById('comentario').value = '';
+        }
+
+        // Efecto de animación para los iconos
+        document.addEventListener('DOMContentLoaded', function() {
+            const iconBtns = document.querySelectorAll('.icon-btn');
+            iconBtns.forEach((btn, index) => {
+                btn.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
